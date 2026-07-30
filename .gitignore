@@ -1,0 +1,21 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local data
+data/*.db
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/

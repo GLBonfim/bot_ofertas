@@ -1,0 +1,16 @@
+{
+    "interval": 900,
+    "daily_offers_min": 5,
+    "daily_offers_max": 6,
+    "publish_cooldown_seconds": 14400,
+    "products_per_keyword": 1,
+    "max_products_per_cycle": 8,
+    "min_discount": 20,
+    "max_price": 10000,
+    "min_sold_count": 50,
+    "trend_discovery_enabled": true,
+    "trend_terms_limit": 20,
+    "max_discount": false,
+    "store": "all",
+    "post_enabled": true
+}
