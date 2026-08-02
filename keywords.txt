@@ -1,9 +1,24 @@
 iphone
-ssd
-air fryer
-echo dot
-cadeira gamer
-playstation
+celular
+smartphone
+fone bluetooth
+headset gamer
+teclado mecanico
+mouse gamer
 monitor gamer
-cosmetico
-pele
+placa de video
+ssd nvme
+notebook
+cabelo
+shampoo
+condicionador
+escova
+chapinha
+skincare
+hidratante facial
+protetor solar
+serum
+power bank
+carregador
+cabo usb
+acessorio

@@ -7,19 +7,25 @@ class ProductFilter:
 
     @staticmethod
     def is_good_deal(product: Product):
-        return (
-            product is not None
-            and product.price > 0
-            and product.price <= MAX_PRICE
-            and product.discount >= MIN_DISCOUNT
-            and product.sold_count >= MIN_SOLD_COUNT
-        )
+        if product is None or product.price <= 0:
+            return False
+
+        if product.price > MAX_PRICE:
+            return False
+
+        has_good_discount = product.discount >= MIN_DISCOUNT
+        has_high_demand = product.sold_count >= max(MIN_SOLD_COUNT, 250)
+
+        if has_high_demand:
+            return True
+
+        return has_good_discount
 
     @staticmethod
     def score(product: Product):
         popularity_score = min(log1p(max(product.sold_count, 0)) / log1p(10000), 1.0)
         discount_score = min(max(product.discount, 0) / 100, 1.0)
-        return discount_score * 0.7 + popularity_score * 0.3
+        return popularity_score * 0.6 + discount_score * 0.4
 
     @staticmethod
     def rank(products: list[Product]):

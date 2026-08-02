@@ -30,9 +30,9 @@ class FakeProvider(BaseProvider):
 
         for i in range(10):
 
-            old_price = randint(300, 5000)
+            old_price = randint(200, 950)
 
-            discount = randint(10, 70)
+            discount = randint(20, 70)
 
             price = round(old_price * (100 - discount) / 100, 2)
 

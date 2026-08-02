@@ -31,7 +31,6 @@ class ProviderManager:
                 print(e)
 
         if not products and self.fallback_provider not in self.providers:
-            print("Usando fallback local de ofertas para manter o bot ativo.")
             products.extend(self.fallback_provider.search(keyword))
 
         return products

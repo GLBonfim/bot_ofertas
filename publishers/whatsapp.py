@@ -1,3 +1,5 @@
+import sys
+
 from config import (
     POST_ENABLED,
     WHATSAPP_BACKUP_CHANNEL,
@@ -46,6 +48,20 @@ class WhatsAppPublisher:
 
     @staticmethod
     def _print_preview(message):
+        safe_message = WhatsAppPublisher._safe_console_message(message)
         print("=" * 60)
-        print(message)
+        print(safe_message)
         print("=" * 60)
+
+    @staticmethod
+    def _safe_console_message(message):
+        if not message:
+            return ""
+
+        try:
+            if hasattr(sys.stdout, "encoding") and sys.stdout.encoding:
+                message.encode(sys.stdout.encoding)
+            return message
+        except UnicodeEncodeError:
+            fallback = message.encode("ascii", errors="ignore").decode("ascii")
+            return fallback or "[mensagem sem caracteres suportados]"

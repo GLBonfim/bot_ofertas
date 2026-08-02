@@ -23,15 +23,17 @@ class MercadoLivreProvider(BaseProvider):
         self.timeout = timeout
 
     def get_trending_terms(self, limit=20):
-        response = requests.get(
-            self.TRENDS_URL,
-            headers=self.HEADERS,
-            timeout=self.timeout,
-        )
-        response.raise_for_status()
-
-        payload = response.json()
-        return [entry.get("keyword", "").strip() for entry in payload[:limit] if entry.get("keyword")]
+        try:
+            response = requests.get(
+                self.TRENDS_URL,
+                headers=self.HEADERS,
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+            payload = response.json()
+            return [entry.get("keyword", "").strip() for entry in payload[:limit] if entry.get("keyword")]
+        except Exception:
+            return []
 
     def search(self, keyword):
         params = {
@@ -39,13 +41,16 @@ class MercadoLivreProvider(BaseProvider):
             "limit": self.limit,
         }
 
-        response = requests.get(
-            self.BASE_URL,
-            params=params,
-            headers=self.HEADERS,
-            timeout=self.timeout,
-        )
-        response.raise_for_status()
+        try:
+            response = requests.get(
+                self.BASE_URL,
+                params=params,
+                headers=self.HEADERS,
+                timeout=self.timeout,
+            )
+            response.raise_for_status()
+        except Exception:
+            return []
 
         payload = response.json()
         results = payload.get("results", [])

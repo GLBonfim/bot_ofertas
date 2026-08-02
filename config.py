@@ -38,9 +38,9 @@ PRODUCTS_PER_KEYWORD = int(
 MAX_PRODUCTS_PER_CYCLE = int(
 	os.getenv("MAX_PRODUCTS_PER_CYCLE", str(_settings.get("max_products_per_cycle", 8)))
 )
-MIN_DISCOUNT = int(os.getenv("MIN_DISCOUNT", str(_settings.get("min_discount", 20))))
-MAX_PRICE = float(os.getenv("MAX_PRICE", str(_settings.get("max_price", 10000))))
-MIN_SOLD_COUNT = int(os.getenv("MIN_SOLD_COUNT", str(_settings.get("min_sold_count", 0))))
+MIN_DISCOUNT = int(os.getenv("MIN_DISCOUNT", str(_settings.get("min_discount", 15))))
+MAX_PRICE = float(os.getenv("MAX_PRICE", str(_settings.get("max_price", 1200))))
+MIN_SOLD_COUNT = int(os.getenv("MIN_SOLD_COUNT", str(_settings.get("min_sold_count", 250))))
 ONLY_MAX_DISCOUNT = _as_bool(
 	os.getenv("ONLY_MAX_DISCOUNT", str(_settings.get("max_discount", False))),
 	default=False,
@@ -61,9 +61,9 @@ POST_ENABLED = _as_bool(os.getenv("POST_ENABLED", str(_settings.get("post_enable
 WHATSAPP_CHANNEL = os.getenv("WHATSAPP_CHANNEL", "web").strip().lower()
 WHATSAPP_BACKUP_CHANNEL = os.getenv("WHATSAPP_BACKUP_CHANNEL", "meta").strip().lower()
 
-WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "")
-WHATSAPP_PHONE_NUMBER_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "")
-WHATSAPP_TO = os.getenv("WHATSAPP_TO", "")
+WHATSAPP_TOKEN = os.getenv("WHATSAPP_TOKEN", "").strip()
+WHATSAPP_PHONE_NUMBER_ID = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "").strip()
+WHATSAPP_TO = os.getenv("WHATSAPP_TO", "").strip()
 WHATSAPP_API_VERSION = os.getenv("WHATSAPP_API_VERSION", "v21.0")
 WHATSAPP_SEND_IMAGE_FIRST = _as_bool(os.getenv("WHATSAPP_SEND_IMAGE_FIRST", "true"), default=True)
 WHATSAPP_WEB_WAIT_TIME = int(os.getenv("WHATSAPP_WEB_WAIT_TIME", "15"))
